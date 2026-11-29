@@ -1,0 +1,22 @@
+{
+  "name": "sharded-optimizer-resume-validator",
+  "version": "1.0.0",
+  "description": "纯元数据验证器：计算分片优化器在 world size 变化后的重分片映射与缺失状态，不加载真实优化器张量",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "optimizer-resume": "./cli.js"
+  },
+  "exports": {
+    ".": "./src/analyze.js",
+    "./sharding": "./src/sharding.js",
+    "./fixtures": "./src/fixtures.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js --demo"
+  },
+  "license": "MIT"
+}

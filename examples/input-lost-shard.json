@@ -1,0 +1,1071 @@
+{
+  "sharding": "chunk",
+  "checkpoint": {
+    "formatVersion": "2.0.0",
+    "worldSize": 8,
+    "sharding": "chunk",
+    "config": {
+      "optimizer": "adamw",
+      "groups": [
+        {
+          "id": "g-embed",
+          "name": "embedding",
+          "params": [
+            "embed.weight"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0
+          }
+        },
+        {
+          "id": "g-decay",
+          "name": "decay",
+          "params": [
+            "layers.0.linear.weight",
+            "layers.1.linear.weight",
+            "head.weight"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "g-no-decay",
+          "name": "no-decay",
+          "params": [
+            "layers.0.linear.bias",
+            "layers.1.linear.bias"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0
+          }
+        }
+      ]
+    },
+    "params": [
+      {
+        "name": "embed.weight",
+        "shape": [
+          128,
+          64
+        ]
+      },
+      {
+        "name": "layers.0.linear.weight",
+        "shape": [
+          64,
+          64
+        ]
+      },
+      {
+        "name": "layers.0.linear.bias",
+        "shape": [
+          64
+        ]
+      },
+      {
+        "name": "layers.1.linear.weight",
+        "shape": [
+          64,
+          32
+        ]
+      },
+      {
+        "name": "layers.1.linear.bias",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "name": "head.weight",
+        "shape": [
+          10,
+          32
+        ]
+      }
+    ],
+    "shards": [
+      {
+        "rank": 0,
+        "shardId": "shard-0.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 1024,
+            "checksum": "ckpt:embed.weight:exp_avg:0:0"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 1024,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:0:0"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 512,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:0:0"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 512,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:0:0"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 8,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:0:0"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 8,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:0:0"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 256,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:0:0"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 256,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:0:0"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 4,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:0:0"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 4,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:0:0"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 0,
+            "globalEnd": 40,
+            "checksum": "ckpt:head.weight:exp_avg:0:0"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 0,
+            "globalEnd": 40,
+            "checksum": "ckpt:head.weight:exp_avg_sq:0:0"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "shardId": "shard-1.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 1024,
+            "globalEnd": 2048,
+            "checksum": "ckpt:embed.weight:exp_avg:1:1024"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1024,
+            "globalEnd": 2048,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:1:1024"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 512,
+            "globalEnd": 1024,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:1:512"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 512,
+            "globalEnd": 1024,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:1:512"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 8,
+            "globalEnd": 16,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:1:8"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 8,
+            "globalEnd": 16,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:1:8"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 256,
+            "globalEnd": 512,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:1:256"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 256,
+            "globalEnd": 512,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:1:256"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 4,
+            "globalEnd": 8,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:1:4"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 4,
+            "globalEnd": 8,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:1:4"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 40,
+            "globalEnd": 80,
+            "checksum": "ckpt:head.weight:exp_avg:1:40"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 40,
+            "globalEnd": 80,
+            "checksum": "ckpt:head.weight:exp_avg_sq:1:40"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "shardId": "shard-2.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 2048,
+            "globalEnd": 3072,
+            "checksum": "ckpt:embed.weight:exp_avg:2:2048"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 2048,
+            "globalEnd": 3072,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:2:2048"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 1024,
+            "globalEnd": 1536,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:2:1024"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1024,
+            "globalEnd": 1536,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:2:1024"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 16,
+            "globalEnd": 24,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:2:16"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 16,
+            "globalEnd": 24,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:2:16"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 512,
+            "globalEnd": 768,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:2:512"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 512,
+            "globalEnd": 768,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:2:512"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 8,
+            "globalEnd": 12,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:2:8"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 8,
+            "globalEnd": 12,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:2:8"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 80,
+            "globalEnd": 120,
+            "checksum": "ckpt:head.weight:exp_avg:2:80"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 80,
+            "globalEnd": 120,
+            "checksum": "ckpt:head.weight:exp_avg_sq:2:80"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "shardId": "shard-3.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 3072,
+            "globalEnd": 4096,
+            "checksum": "ckpt:embed.weight:exp_avg:3:3072"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 3072,
+            "globalEnd": 4096,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:3:3072"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 1536,
+            "globalEnd": 2048,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:3:1536"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1536,
+            "globalEnd": 2048,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:3:1536"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 24,
+            "globalEnd": 32,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:3:24"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 24,
+            "globalEnd": 32,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:3:24"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 768,
+            "globalEnd": 1024,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:3:768"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 768,
+            "globalEnd": 1024,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:3:768"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 12,
+            "globalEnd": 16,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:3:12"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 12,
+            "globalEnd": 16,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:3:12"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 120,
+            "globalEnd": 160,
+            "checksum": "ckpt:head.weight:exp_avg:3:120"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 120,
+            "globalEnd": 160,
+            "checksum": "ckpt:head.weight:exp_avg_sq:3:120"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "shardId": "shard-4.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 4096,
+            "globalEnd": 5120,
+            "checksum": "ckpt:embed.weight:exp_avg:4:4096"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 4096,
+            "globalEnd": 5120,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:4:4096"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 2048,
+            "globalEnd": 2560,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:4:2048"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 2048,
+            "globalEnd": 2560,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:4:2048"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 32,
+            "globalEnd": 40,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:4:32"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 32,
+            "globalEnd": 40,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:4:32"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 1024,
+            "globalEnd": 1280,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:4:1024"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1024,
+            "globalEnd": 1280,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:4:1024"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 16,
+            "globalEnd": 20,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:4:16"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 16,
+            "globalEnd": 20,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:4:16"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 160,
+            "globalEnd": 200,
+            "checksum": "ckpt:head.weight:exp_avg:4:160"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 160,
+            "globalEnd": 200,
+            "checksum": "ckpt:head.weight:exp_avg_sq:4:160"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "shardId": "shard-6.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 6144,
+            "globalEnd": 7168,
+            "checksum": "ckpt:embed.weight:exp_avg:6:6144"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 6144,
+            "globalEnd": 7168,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:6:6144"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 3072,
+            "globalEnd": 3584,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:6:3072"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 3072,
+            "globalEnd": 3584,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:6:3072"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 48,
+            "globalEnd": 56,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:6:48"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 48,
+            "globalEnd": 56,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:6:48"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 1536,
+            "globalEnd": 1792,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:6:1536"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1536,
+            "globalEnd": 1792,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:6:1536"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 24,
+            "globalEnd": 28,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:6:24"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 24,
+            "globalEnd": 28,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:6:24"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 240,
+            "globalEnd": 280,
+            "checksum": "ckpt:head.weight:exp_avg:6:240"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 240,
+            "globalEnd": 280,
+            "checksum": "ckpt:head.weight:exp_avg_sq:6:240"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "shardId": "shard-7.meta.json",
+        "entries": [
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg",
+            "globalStart": 7168,
+            "globalEnd": 8192,
+            "checksum": "ckpt:embed.weight:exp_avg:7:7168"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 7168,
+            "globalEnd": 8192,
+            "checksum": "ckpt:embed.weight:exp_avg_sq:7:7168"
+          },
+          {
+            "param": "embed.weight",
+            "moment": "step",
+            "checksum": "ckpt:embed.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 3584,
+            "globalEnd": 4096,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg:7:3584"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 3584,
+            "globalEnd": 4096,
+            "checksum": "ckpt:layers.0.linear.weight:exp_avg_sq:7:3584"
+          },
+          {
+            "param": "layers.0.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 56,
+            "globalEnd": 64,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg:7:56"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 56,
+            "globalEnd": 64,
+            "checksum": "ckpt:layers.0.linear.bias:exp_avg_sq:7:56"
+          },
+          {
+            "param": "layers.0.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.0.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg",
+            "globalStart": 1792,
+            "globalEnd": 2048,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg:7:1792"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 1792,
+            "globalEnd": 2048,
+            "checksum": "ckpt:layers.1.linear.weight:exp_avg_sq:7:1792"
+          },
+          {
+            "param": "layers.1.linear.weight",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.weight:step",
+            "value": 42
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg",
+            "globalStart": 28,
+            "globalEnd": 32,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg:7:28"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "exp_avg_sq",
+            "globalStart": 28,
+            "globalEnd": 32,
+            "checksum": "ckpt:layers.1.linear.bias:exp_avg_sq:7:28"
+          },
+          {
+            "param": "layers.1.linear.bias",
+            "moment": "step",
+            "checksum": "ckpt:layers.1.linear.bias:step",
+            "value": 42
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg",
+            "globalStart": 280,
+            "globalEnd": 320,
+            "checksum": "ckpt:head.weight:exp_avg:7:280"
+          },
+          {
+            "param": "head.weight",
+            "moment": "exp_avg_sq",
+            "globalStart": 280,
+            "globalEnd": 320,
+            "checksum": "ckpt:head.weight:exp_avg_sq:7:280"
+          },
+          {
+            "param": "head.weight",
+            "moment": "step",
+            "checksum": "ckpt:head.weight:step",
+            "value": 42
+          }
+        ]
+      }
+    ]
+  },
+  "current": {
+    "worldSize": 12,
+    "sharding": "chunk",
+    "config": {
+      "optimizer": "adamw",
+      "groups": [
+        {
+          "id": "g-embed",
+          "name": "embedding",
+          "params": [
+            "embed.weight"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0
+          }
+        },
+        {
+          "id": "g-decay",
+          "name": "decay",
+          "params": [
+            "layers.0.linear.weight",
+            "layers.1.linear.weight",
+            "head.weight"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0.1
+          }
+        },
+        {
+          "id": "g-no-decay",
+          "name": "no-decay",
+          "params": [
+            "layers.0.linear.bias",
+            "layers.1.linear.bias"
+          ],
+          "options": {
+            "lr": 0.001,
+            "weight_decay": 0
+          }
+        }
+      ]
+    },
+    "params": [
+      {
+        "name": "embed.weight",
+        "shape": [
+          128,
+          64
+        ]
+      },
+      {
+        "name": "layers.0.linear.weight",
+        "shape": [
+          64,
+          64
+        ]
+      },
+      {
+        "name": "layers.0.linear.bias",
+        "shape": [
+          64
+        ]
+      },
+      {
+        "name": "layers.1.linear.weight",
+        "shape": [
+          64,
+          32
+        ]
+      },
+      {
+        "name": "layers.1.linear.bias",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "name": "head.weight",
+        "shape": [
+          10,
+          32
+        ]
+      }
+    ]
+  },
+  "moments": {
+    "tensor": [
+      "exp_avg",
+      "exp_avg_sq"
+    ],
+    "scalar": [
+      "step"
+    ]
+  }
+}
